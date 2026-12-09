@@ -1,83 +1,190 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HUBAB GAMES - APK Store</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif}
-header{background:#171c29;padding:20px;text-align:center}
-header h1{color:#ffc928;margin:0;font-size:30px}
-header p{color:#aaa}
-.hero{text-align:center;padding:35px 15px}
-.hero h2{font-size:28px}
-.hero span{color:#ffc928}
-.search{width:90%;max-width:500px;padding:14px;border:0;border-radius:10px;font-size:16px}
-.container{padding:15px;max-width:1100px;margin:auto}
-.heading{display:flex;justify-content:space-between;align-items:center}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
-.card{background:#1c2332;border-radius:14px;padding:12px;text-align:center}
-.card img{width:100%;height:130px;object-fit:cover;border-radius:10px;background:#30394a}
-.card h3{font-size:17px}
-.card p{color:#aaa;font-size:13px}
-.btn{display:block;background:#ffc928;color:#111;padding:11px;border-radius:8px;text-decoration:none;font-weight:bold}
-footer{text-align:center;padding:25px;color:#aaa;margin-top:30px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUBAB GAMES - Your Gaming World</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: #0f172a;
+      color: #ffffff;
+      line-height: 1.5;
+    }
+    header {
+      background: #1e293b;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #334155;
+    }
+    header h1 {
+      font-size: 28px;
+      color: #38bdf8;
+    }
+    header p {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+    .hero h2 {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+    .hero h2 span {
+      color: #38bdf8;
+    }
+    .hero p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    #search {
+      width: 100%;
+      max-width: 400px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 15px;
+      outline: none;
+    }
+    #search:focus {
+      border-color: #38bdf8;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+      border: 1px solid #334155;
+    }
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #38394a;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .card p {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-block;
+      background: #ffc928;
+      color: #111111;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .btn:hover {
+      background: #eab308;
+    }
+    .btn-disabled {
+      background: #475569;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .btn-disabled:hover {
+      background: #64748b;
+    }
+    footer {
+      text-align: center;
+      padding: 25px 20px;
+      color: #94a3b8;
+      font-size: 13px;
+      margin-top: 40px;
+      border-top: 1px solid #1e293b;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-<h1>🎮 HUBAB GAMES</h1>
-<p>Your Gaming World</p>
-</header>
+  <header>
+    <h1>🎮 HUBAB GAMES</h1>
+    <p>Your Gaming World</p>
+  </header>
 
-<section class="hero">
-<h2>Download Your <span>Favourite Games</span></h2>
-<p>Explore Android APK Games</p>
-<input class="search" id="search" placeholder="Search games..." oninput="filterGames()">
-</section>
+  <section class="hero">
+    <h2>Download Your <span>Favourite Games</span></h2>
+    <p>Explore Android APK Games</p>
+    <input type="text" id="search" placeholder="Search games..." oninput="filterGames()">
+  </section>
 
-<div class="container">
-<div class="heading">
-<h2>🔥 All Games</h2>
-</div>
+  <div class="container">
+    <div class="heading">
+      <h2>🔥 All Games</h2>
+    </div>
 
-<div class="games" id="games">
+    <div class="games" id="games">
 
-<!-- GAME 1 -->
-<div class="card">
-<img src="https://placehold.co/300x200/202b42/ffffff?text=Game+1" alt="Game 1">
-<h3>My First Game</h3>
-<p>Android APK Game</p>
-<a class="btn" href="https://github.com/YOUR_USERNAME/hubab-games/releases" target="_blank">Download</a>
-</div>
+      <!-- GAME 1 -->
+      <div class="card">
+        <img src="https://placehold.co/300x200/282b42/ffffff?text=Game+1" alt="My First Game">
+        <h3>My First Game</h3>
+        <p>Android APK Game</p>
+        <!-- Neeche 'hubabgames' ki jagah apna asli GitHub username likhein -->
+        <a class="btn" href="https://github.com/hubabgames/hubabgames/releases" target="_blank" rel="noopener noreferrer">Download</a>
+      </div>
 
-<!-- GAME 2 -->
-<div class="card">
-<img src="https://placehold.co/300x200/202b42/ffffff?text=Game+2" alt="Game 2">
-<h3>Coming Soon</h3>
-<p>New Game Coming Soon</p>
-<a class="btn" href="#" onclick="alert('Game coming soon!');return false;">Coming Soon</a>
-</div>
+      <!-- GAME 2 -->
+      <div class="card">
+        <img src="https://placehold.co/300x200/282b42/ffffff?text=Game+2" alt="New Game Coming Soon">
+        <h3>Coming Soon</h3>
+        <p>New Game Coming Soon</p>
+        <a class="btn btn-disabled" href="javascript:void(0)" onclick="alert('Game coming soon!')">Coming Soon</a>
+      </div>
 
-</div>
-</div>
+    </div>
+  </div>
 
-<footer>
-<p>© 2026 HUBAB GAMES</p>
-<p>Download games at your own risk. Only upload games you have permission to distribute.</p>
-</footer>
+  <footer>
+    <p>© 2026 HUBAB GAMES</p>
+    <p>Download games at your own risk. Only upload games you have permission to distribute.</p>
+  </footer>
 
-<script>
-function filterGames(){
- const query=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.card').forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(query)?'block':'none';
- });
-}
-</script>
+  <script>
+    function filterGames() {
+      const query = document.getElementById('search').value.toLowerCase();
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = card.innerText.toLowerCase().includes(query) ? 'block' : 'none';
+      });
+    }
+  </script>
 
 </body>
 </html>
